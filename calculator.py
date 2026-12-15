@@ -3,7 +3,7 @@ import math
 import xml.etree.ElementTree as ET
 from wu_groups import WU_GROUPS
 from overlaps import BOND_OVERLAPS
-from wu_patterns import WU_PATTERNS, A_PATTERNS
+from wu_patterns import WU_PATTERNS, A_PATTERNS, PATTERN_ALIASES
 
 
 # ============================================================
@@ -174,15 +174,11 @@ def assign_wu_groups(mol, priority):
             if overlap:
                 continue
 
-            # Accept group
-            group_counts[group_name] = (
-                group_counts.get(group_name, 0) + 1
-
-            )
+            # Accept group (aliases such as S26_5 count as their parent group)
+            canonical = PATTERN_ALIASES.get(group_name, group_name)
+            group_counts[canonical] = group_counts.get(canonical, 0) + 1
             # Remember which atoms belong to this particular group
-            group_instances.append(
-                (group_name, set(group_atoms))
-            )
+            group_instances.append((canonical, set(group_atoms)))
 
             # Mark atoms as used
             used_atoms.update(group_atoms)

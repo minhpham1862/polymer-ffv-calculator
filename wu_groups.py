@@ -53,7 +53,7 @@ WU_GROUPS = {
     "P9": {
         "name": "",
         "volume": 51.6,
-        "sigma": 0.02,
+        "sigma": 0.1,
         "category": "Wu et al. (2021)",
     },
     "P10": {
@@ -77,7 +77,7 @@ WU_GROUPS = {
     "P13": {
         "name": "",
         "volume": 71.9,
-        "sigma": 0.03,
+        "sigma": 0.1,
         "category": "Wu et al. (2021)",
     },
     "P14": {
@@ -578,7 +578,7 @@ WU_GROUPS = {
     },
     "L23": {
         "name": "",
-        "volume": 105.5,
+        "volume": 105.8,
         "sigma": 0.3,
         "category": "Wu et al. (2021)",
     },
